@@ -59,6 +59,7 @@ router.post('/register',[
         const hash = await bcrypt.hash(req.body.password, salt);
         
         const newUser =  await UserSchema.create({
+            role : req.body.role,
             email: req.body.email,
             name: req.body.name,
             password: hash,
@@ -94,10 +95,10 @@ router.post('/login', [
       
         const theUser = await UserSchema.findOne({ email: req.body.email }); // <-- Change req.body.username to req.body.name
             // console.log('my',theUser.name);
-        // req.session.name=theUser.name
+        req.session.name=theUser.name
         req.session.email = req.body.email; // <-- Change req.body.username to req.body.name
         console.log(req.session.email);
-        // console.log(req.session.name);
+        console.log(req.session.name);
         if (theUser) {
             let checkHash = await bcrypt.compare(req.body.password, theUser.password);
             if (checkHash) {
@@ -107,7 +108,11 @@ router.post('/login', [
                     }
                 }
                 const authtoken = jwt.sign(payload, JWT_SECRET);
-                return res.status(200).json({ authtoken });
+                const name = theUser.name;
+                const email = theUser.email;
+                const phone = theUser.phone;
+                const role = theUser.role;
+                return res.status(200).json({ authtoken, name, email, phone, role});
             } else {
                 return res.status(403).json({ error: "Invalid Credentials" });
             }
