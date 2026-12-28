@@ -60,6 +60,9 @@ function Navbar() {
         {isLoggedIn ? (
           <>
             <li className="link">
+              <Link to="/instant-consultation"> IC </Link>
+            </li>
+            <li className="link">
               <span> Welcome, {userName}</span>
             </li>
             <li className="link">
