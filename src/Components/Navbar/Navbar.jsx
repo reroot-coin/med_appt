@@ -62,6 +62,9 @@ function Navbar() {
         </li>
         {isLoggedIn ? (
           <>
+            <li className='link'>
+              <Link to="/reviews">Reviews</Link>
+            </li>
             <li className="link">
               <span> Welcome, {userName}</span>
             </li>
