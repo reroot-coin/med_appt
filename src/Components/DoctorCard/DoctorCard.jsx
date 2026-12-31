@@ -14,6 +14,7 @@ const DoctorCard = ({ name, speciality, experience, ratings, profilePic }) => {
     };
     const updatedAppointments = [...appointments, newAppointment];
     setAppointments(updatedAppointments);
+    localStorage.setItem('doctorData', JSON.stringify({name, speciality, appointments: updatedAppointments}));
     setShowModal(false);
   };
 
@@ -22,6 +23,7 @@ const DoctorCard = ({ name, speciality, experience, ratings, profilePic }) => {
       (appointment) => appointment.id !== appointmentid,
     );
     setAppointments(updatedAppointments);
+    localStorage.setItem('doctorData', JSON.stringify({name, speciality, appointments: updatedAppointments}));
   };
 
   return (
