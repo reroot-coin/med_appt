@@ -57,6 +57,9 @@ function Navbar() {
         <li className="link">
           <Link to="/appointments">Appointments</Link>
         </li>
+        <li className="link">
+          <Link to="/instant-consultation"> IC </Link>
+        </li>
         {isLoggedIn ? (
           <>
             <li className="link">
