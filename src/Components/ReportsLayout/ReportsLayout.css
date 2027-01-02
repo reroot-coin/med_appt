@@ -1,0 +1,9 @@
+.reports-details-container {
+  max-width: 900px;
+  margin: 0 auto;
+  margin-top: 10%;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}

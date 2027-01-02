@@ -65,9 +65,17 @@ function Navbar() {
             <li className='link'>
               <Link to="/reviews">Reviews</Link>
             </li>
-            <li className="link">
-              <span> Welcome, {userName}</span>
+            <li className='link'>
+              <Link to="/reports">Reports</Link>
             </li>
+            <li className="welcome-user">
+               Welcome, {userName}
+               <div className="dropdown-menu" style={{ padding: "10%" }}>
+                <li><Link to="/profile">Your Profile</Link></li>
+                <li><Link to="/reports">Your Reports</Link></li>
+                </div>
+            </li>
+          
             <li className="link">
               <button className="btn1" onClick={handleLogout}>
                 Logout
