@@ -7,6 +7,8 @@ import InstantConsultation from "./Components/InstantConsultationBooking/Instant
 import FindDoctorSearch from "./Components/FindDoctorSearch/FindDoctorSearch";
 import Notification from "./Components/Notification/Notification";
 import ReviewForm from "./Components/ReviewForm/ReviewForm";
+import ProfileCard from "./Components/ProfileCard/ProfileCard";
+import ReportsLayout from "./Components/ReportsLayout/ReportsLayout";
 
 function App() {
   const { pathname } = useLocation();
@@ -24,6 +26,8 @@ function App() {
             path="/instant-consultation"
             element={<InstantConsultation />}
           />
+          <Route path="/profile" element={<ProfileCard />} />
+          <Route path="/reports" element={<ReportsLayout />} />
         </Routes>
       </Notification>
     </div>
